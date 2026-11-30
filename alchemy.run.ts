@@ -1,6 +1,8 @@
 import { execFileSync } from "node:child_process";
+import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as GitHub from "@alchemy.run/github";
 import * as Convex from "@samebase/alchemy-convex";
+import { withRunRecord } from "@samebase/alchemy-kit/run-record";
 import * as Alchemy from "alchemy";
 import * as Output from "alchemy/Output";
 import * as RemovalPolicy from "alchemy/RemovalPolicy";
@@ -23,7 +25,7 @@ export default Alchemy.Stack(
   repository,
   {
     providers: Layer.mergeAll(GitHub.providers(), Convex.providers()),
-    state: Convex.withRunRecord(Convex.state()),
+    state: withRunRecord(Cloudflare.state()),
   },
   Effect.gen(function* () {
     const { stage } = yield* Alchemy.Stack;
