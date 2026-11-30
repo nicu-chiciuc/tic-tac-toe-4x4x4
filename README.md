@@ -8,8 +8,10 @@ Its Workers Builds connection is removed.
 
 ## Build and deploy
 
-`alchemy.run.ts` owns deployment. GitHub Actions uses the repository secret
-`CONVEX_ACCESS_TOKEN` and stores state in team `nicu`'s `alchemy-state-store`.
+`alchemy.run.ts` owns deployment. GitHub Actions uses the repository secrets
+`CONVEX_ACCESS_TOKEN` and `CLOUDFLARE_API_TOKEN` and the variable
+`CLOUDFLARE_ACCOUNT_ID`, and stores state in the Cloudflare account's
+`alchemy-state-store`.
 The stack name is `nicu-chiciuc/tic-tac-toe-4x4x4`.
 
 - A push to `main` deploys `prod`, the existing production deployment
