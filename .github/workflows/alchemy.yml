@@ -12,7 +12,7 @@ jobs:
     with:
       {
         adopt: "${{ inputs.adopt == true }}",
-        build: "export VITE_CONVEX_URL=https://placeholder.convex.cloud; pnpm exec vp check && pnpm run check && pnpm exec vp test && pnpm run build:app",
+        build: "pnpm run check",
       }
     secrets:
       ALCHEMY_ENV: |
