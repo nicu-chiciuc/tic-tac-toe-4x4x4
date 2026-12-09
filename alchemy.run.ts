@@ -35,24 +35,8 @@ export default Alchemy.Stack(
     ) {
       throw new Error("Only this repository and its prod or pr-<number> stages can deploy.");
     }
-    const source = {
-      path: "./convex",
-      command: ["node", "--run", "deploy"],
-      // The files that `tsc -b && vite build` reads. The functions, package.json, and the
-      // lockfile are always hashed.
-      include: [
-        "src/**",
-        "lib/**",
-        "tests/**",
-        "public/**",
-        "scripts/**",
-        "alchemy.run.ts",
-        "vite.config.ts",
-        "index.html",
-        "pnpm-workspace.yaml",
-        "tsconfig*.json",
-      ],
-    } satisfies Convex.Source;
+    // `convex deploy` of the redirect in ./convex. There is no site to build.
+    const source = { path: "./convex" } satisfies Convex.Source;
     // Production owns the existing project and retains it. The slug form cannot create a project.
     // Preview stages read the project retained in production state.
     const project =
